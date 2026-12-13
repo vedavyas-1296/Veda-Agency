@@ -1,6 +1,6 @@
 {% extends "transactions/base.html" %}
 
-{% block title %}Page Title{% endblock %}
+{% block title %}Confirmations{% endblock %}
 
 {% block content %}
 
@@ -12,7 +12,7 @@
             <p class="page-subtitle">Add or Manage confirmations</p>   
         </div>
         <div>
-        <a href="/" class="btn btn-secondary me-2">Dashboard</a>
+        <a href="{% url 'dashboard' %}" class="btn btn-dashboard me-2">Dashboard</a>
         <a href="/add-confirmation/" class="btn btn-primary">Add Confirmation</a>
         </div>
     </div>
@@ -80,7 +80,7 @@
 
             </div>
         </form>
-        <table class="table table-hover table-bordered bg-white shadow-sm">
+        <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="table table-hover table-bordered bg-white shadow-sm">
             <thead class="table-dark">
                 <tr>
                     <th>No</th>
@@ -104,7 +104,7 @@
                     <td>{{ c.rate }}</td>
                     <td>{{ c.date_of_delivery }}</td>
                     <td>
-                    <a href="/confirmation/{{ c.id }}/view/" class="btn btn-sm btn-outline-dark me-1" title="View">👁</a>
+                    <a href="/confirmation/{{ c.id }}/view/" class="btn btn-sm btn-outline-dark me-1" title="View">View</a>
                     <a href="/confirmation/{{ c.id }}/print/" class="btn btn-sm btn-success me-1">Print</a>
                     <a href="/confirmation/{{ c.id }}/edit/" class="btn btn-sm btn-primary me-1">Edit</a>
                     <a href="/confirmation/{{ c.id }}/delete/" class="btn btn-sm btn-danger">Delete</a>
@@ -117,7 +117,7 @@
                 </tr>
                 {% endfor %}
             </tbody>
-        </table>
+        </table></div>
     </div>
 </div>
 

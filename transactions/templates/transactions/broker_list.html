@@ -1,6 +1,6 @@
 {% extends "transactions/base.html" %}
 
-{% block title %}Page Title{% endblock %}
+{% block title %}Brokers{% endblock %}
 
 {% block content %}
 
@@ -12,16 +12,12 @@
             <p class="page-subtitle">Add or manage Brokers</p>   
         </div>
         <div>
-            <a href="/" class="btn btn-secondary me-2">Dashboard</a>
+            <a href="{% url 'dashboard' %}" class="btn btn-dashboard me-2">Dashboard</a>
             <a href="/add-broker/" class="btn btn-primary">Add Broker</a>
         </div>
     </div>
 
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-danger">{{ message }}</div>
-        {% endfor %}
-    {% endif %}
+    
 <div class="card">
     <div class="card-body"> 
 
@@ -35,7 +31,7 @@
     </div>
 </form>
 
-    <table class="table table-hover table-bordered bg-white shadow-sm">
+    <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="table table-hover table-bordered bg-white shadow-sm">
         <thead class="table-dark">
             <tr>
                 <th>Name</th>
@@ -51,7 +47,7 @@
                 <td>{{ broker.place }}</td>
                 <td>{{ broker.phone_no }}</td>
                 <td>
-                    <a href="/broker/{{ broker.id }}/view/" class="btn btn-sm btn-outline-dark me-1" title="View">👁</a>
+                    <a href="/broker/{{ broker.id }}/view/" class="btn btn-sm btn-outline-dark me-1" title="View">View</a>
                     <a href="/broker/{{ broker.id }}/edit/" class="btn btn-sm btn-primary me-1">Edit</a>
                     <a href="/broker/{{ broker.id }}/delete/" class="btn btn-sm btn-danger">Delete</a>
                 </td>
@@ -62,7 +58,7 @@
             </tr>
             {% endfor %}
         </tbody>
-    </table>
+    </table></div>
     </div>
 </div>
 

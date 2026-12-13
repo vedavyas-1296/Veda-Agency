@@ -11,7 +11,7 @@
     </div>
     <div>
         <a href="/confirmation/{{ confirmation.id }}/print/" class="btn btn-outline-success me-2">Print</a>
-        <a href="/confirmations/" class="btn btn-secondary">Back</a>
+        <span class="page-actions"><a href="/confirmations/" class="btn btn-secondary">Back</a><a href="{% url 'dashboard' %}" class="btn btn-dashboard">Dashboard</a></span>
     </div>
 </div>
 

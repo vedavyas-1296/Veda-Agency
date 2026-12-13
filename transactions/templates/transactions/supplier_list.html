@@ -1,6 +1,6 @@
 {% extends "transactions/base.html" %}
 
-{% block title %}Page Title{% endblock %}
+{% block title %}Suppliers{% endblock %}
 
 {% block content %}
 
@@ -11,25 +11,11 @@
             <p class="page-subtitle">Add or Manage Suppliers</p>   
         </div>
         <div>
-            <a href="/" class="btn btn-secondary me-2">Dashboard</a>
+            <a href="{% url 'dashboard' %}" class="btn btn-dashboard me-2">Dashboard</a>
             <a href="/add-supplier/" class="btn btn-primary">Add Supplier</a>
         </div>
     </div>
-    {% if messages %}
-    {% for message in messages %}
-        {% if message.tags == "error" %}
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        {% else %}
-            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        {% endif %}
-    {% endfor %}
-    {% endif %}
+    
 <div class="card">
     <div class="card-body"> 
     <form method="get" class="mb-3">
@@ -42,7 +28,7 @@
     </div>
     </form>
 
-    <table class="table table-hover table-bordered bg-white shadow-sm">
+    <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="table table-hover table-bordered bg-white shadow-sm">
         <thead class="table-dark">
             <tr>
                 <th>Name</th>
@@ -62,7 +48,7 @@
                 <td>{{ supplier.gst_no }}</td>
                 <td>{{ supplier.email_id }}</td>
                 <td>
-                <a href="/supplier/{{ supplier.id }}/view/" class="btn btn-sm btn-outline-dark me-1" title="View">👁</a>    
+                <a href="/supplier/{{ supplier.id }}/view/" class="btn btn-sm btn-outline-dark me-1" title="View">View</a>    
                 <a href="/supplier/{{ supplier.id }}/edit/" class="btn btn-sm btn-primary me-1">Edit</a>
                 <a href="/supplier/{{ supplier.id }}/delete/" class="btn btn-sm btn-danger">Delete</a>
                 </td>
@@ -73,7 +59,7 @@
             </tr>
             {% endfor %}
         </tbody>
-    </table>
+    </table></div>
     </div>
 </div>
 

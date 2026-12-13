@@ -250,7 +250,7 @@ def delete_supplier(request, supplier_id):
             supplier.delete()
             messages.success(request, "Supplier deleted successfully.")
         except ProtectedError:
-            messages.error(request, "Cannot delete supplier. It is used in shipments.")
+            messages.error(request, "Cannot delete this supplier because it is linked to existing transaction records.")
 
         return redirect("supplier_list")
 
@@ -266,7 +266,7 @@ def delete_buyer(request, buyer_id):
             buyer.delete()
             messages.success(request, "Buyer deleted successfully.")
         except ProtectedError:
-            messages.error(request, "Cannot delete buyer. It is used in shipments.")
+            messages.error(request, "Cannot delete this buyer because it is linked to existing transaction records.")
 
         return redirect("buyer_list")
 
@@ -425,7 +425,7 @@ def delete_confirmation(request, confirmation_id):
             confirmation.delete()
             messages.success(request, "Confirmation deleted successfully.")
         except ProtectedError:
-            messages.error(request, "Cannot delete confirmation. A bill already exists for this confirmation.")
+            messages.error(request, "Cannot delete this confirmation because it is linked to an existing bill or payment.")
 
         return redirect("confirmation_list")
 
