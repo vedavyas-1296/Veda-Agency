@@ -58,7 +58,7 @@
                 <button type="button" class="btn btn-outline-primary btn-sm" onclick="addRow()">Add Row</button>
             </div>
 
-            <table class="table table-bordered bg-white">
+            <table class="payment-entry table table-bordered bg-white">
                 <thead>
                     <tr>
                         <th style="width: 100px;">Serial No</th>
@@ -72,21 +72,21 @@
                 <tbody id="payment-lines">
                     {% for line in payment.lines.all %}
                     <tr>
-                        <td><input type="number" name="serial_no" class="form-control" value="{{ line.serial_no }}"></td>
-                        <td><input type="date" name="date" class="form-control" value="{{ line.date|date:'Y-m-d' }}"></td>
-                        <td><input type="text" name="description" class="form-control" value="{{ line.description }}"></td>
-                        <td><input type="number" name="amount" class="form-control amount-field" value="{{ line.amount }}" oninput="calculateTotal()"></td>
-                        <td>
+                        <td data-label="Serial No"><input type="number" name="serial_no" class="form-control" value="{{ line.serial_no }}"></td>
+                        <td data-label="Date"><input type="date" name="date" class="form-control" value="{{ line.date|date:'Y-m-d' }}"></td>
+                        <td data-label="Description"><input type="text" name="description" class="form-control" value="{{ line.description }}"></td>
+                        <td data-label="Amount"><input type="number" name="amount" class="form-control amount-field" value="{{ line.amount }}" oninput="calculateTotal()"></td>
+                        <td data-label="Action">
                             <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeRow(this)">X</button>
                         </td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td><input type="number" name="serial_no" class="form-control" value="1"></td>
-                        <td><input type="date" name="date" class="form-control"></td>
-                        <td><input type="text" name="description" class="form-control"></td>
-                        <td><input type="number" name="amount" class="form-control amount-field" oninput="calculateTotal()"></td>
-                        <td>
+                        <td data-label="Serial No"><input type="number" name="serial_no" class="form-control" value="1"></td>
+                        <td data-label="Date"><input type="date" name="date" class="form-control"></td>
+                        <td data-label="Description"><input type="text" name="description" class="form-control"></td>
+                        <td data-label="Amount"><input type="number" name="amount" class="form-control amount-field" oninput="calculateTotal()"></td>
+                        <td data-label="Action">
                             <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeRow(this)">X</button>
                         </td>
                     </tr>

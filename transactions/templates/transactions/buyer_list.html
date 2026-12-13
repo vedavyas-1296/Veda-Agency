@@ -29,7 +29,7 @@
     </div>
 </form>
 
-    <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="table table-hover table-bordered bg-white shadow-sm">
+    <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="record-table master-table table table-hover table-bordered bg-white shadow-sm">
         <thead class="table-dark">
             <tr>
                 <th>Name</th>
@@ -43,12 +43,12 @@
         <tbody>
             {% for buyer in buyers %}
             <tr>
-                <td>{{ buyer.name }}</td>
-                <td>{{ buyer.place }}</td>
-                <td>{{ buyer.phone_no }}</td>
-                <td>{{ buyer.gst_no }}</td>
-                <td>{{ buyer.email_id }}</td>
-                <td>
+                <td data-label="Name">{{ buyer.name }}</td>
+                <td data-label="Place">{{ buyer.place }}</td>
+                <td data-label="Phone">{{ buyer.phone_no }}</td>
+                <td data-label="GST No">{{ buyer.gst_no }}</td>
+                <td data-label="Email">{{ buyer.email_id }}</td>
+                <td data-label="Actions">
                 <a href="/buyer/{{ buyer.id }}/view/" class="btn btn-sm btn-outline-dark me-1" title="View">View</a>
                 <a href="/buyer/{{ buyer.id }}/edit/" class="btn btn-sm btn-primary me-1">Edit</a>
                 <a href="/buyer/{{ buyer.id }}/delete/" class="btn btn-sm btn-danger">Delete</a>
@@ -57,7 +57,7 @@
             </tr>
             {% empty %}
             <tr>
-                <td colspan="5" class="text-center">No buyers found</td>
+                <td colspan="6" class="text-center">No buyers found</td>
             </tr>
             {% endfor %}
         </tbody>

@@ -97,7 +97,7 @@
             </div>
 
             <div class="table-responsive">
-                <table class="table table-bordered bg-white">
+                <table class="payment-entry table table-bordered bg-white">
                     <thead>
                         <tr>
                             <th style="width: 100px;">Serial No</th>
@@ -110,19 +110,19 @@
 
                     <tbody id="payment-lines">
                         <tr>
-                            <td>
+                            <td data-label="Serial No">
                                 <input type="number" name="serial_no" class="form-control" value="1">
                             </td>
-                            <td>
+                            <td data-label="Date">
                                 <input type="date" name="date" class="form-control">
                             </td>
-                            <td>
+                            <td data-label="Description">
                                 <input type="text" name="description" class="form-control" placeholder="Payment description">
                             </td>
-                            <td>
+                            <td data-label="Amount">
                                 <input type="number" name="amount" class="form-control amount-field" step="0.01" oninput="calculateTotal()">
                             </td>
-                            <td>
+                            <td data-label="Action">
                                 <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeRow(this)">X</button>
                             </td>
                         </tr>

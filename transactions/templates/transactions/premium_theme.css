@@ -218,3 +218,74 @@ body.sidebar-collapsed .brand-text { flex:0; }
 .brand-title { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.45px; line-height: 1.2; color: #fff; }
 .brand-subtitle { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 400; line-height: 1.4; }
 .brand-text { min-width: 0; }
+
+
+/* Responsive records and forms: screen only; print layouts unchanged. */
+@media screen {
+.page-container { container-type:inline-size; }
+.page-container .row > *, .page-container .d-flex > *, .page-container .input-group > * { min-width:0; }
+.page-container .d-flex { flex-wrap:wrap; gap:8px; }
+.page-container .card { max-width:100%; }
+.page-container .form-control,.page-container .form-select { max-width:100%; min-width:0; }
+.page-container .row > div { overflow-wrap:break-word; }
+.page-container h4,.page-container h5 { overflow-wrap:anywhere; }
+.record-table td { overflow-wrap:normal; word-break:normal; }
+.record-table td[data-label="Name"],.record-table td[data-label="Supplier"],.record-table td[data-label="Buyer"],.record-table td[data-label="Seller"] { min-width:145px; overflow-wrap:break-word; }
+.record-table td[data-label="Email"] { overflow-wrap:anywhere; min-width:140px; }
+.record-table td[data-label="Actions"] { min-width:190px; }
+.record-table td[data-label="Place"] { min-width:100px; }
+.record-table td[data-label="Phone"],.record-table td[data-label="GST No"] { white-space:nowrap; }
+.record-table td:last-child { min-width:0; }
+.record-table td[data-label="Actions"] { min-width:190px; }
+.payment-entry { min-width:690px; }
+.payment-entry input { min-width:0; width:100%; }
+@container (max-width:1050px) {
+.master-table th:nth-child(4):not(:last-child),.master-table td[data-label="GST No"],.master-table th:nth-child(5):not(:last-child),.master-table td[data-label="Email"] { display:none; }
+}
+@container (max-width:900px) {
+.transaction-table,.payment-entry { min-width:0; }
+.transaction-table thead,.payment-entry thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.transaction-table,.transaction-table tbody,.payment-entry,.payment-entry tbody { display:block; width:100%; }
+.transaction-table tbody tr,.payment-entry tbody tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; margin:0 0 12px; border:1px solid #dce3df; border-radius:10px; padding:12px; background:white; }
+.transaction-table tbody td,.payment-entry tbody td { display:block; min-width:0!important; width:auto!important; padding:8px 0; border:0!important; text-align:left!important; white-space:normal; overflow-wrap:break-word; box-shadow:none!important; }
+.transaction-table td::before,.payment-entry td::before { content:attr(data-label); display:block; color:#52635b; font-size:12px; font-weight:600; margin-bottom:4px; }
+.transaction-table td[data-label="Actions"],.transaction-table td[colspan],.payment-entry td:nth-child(3),.payment-entry td:nth-child(5) { grid-column:1/-1; }
+.transaction-table td[data-label="Actions"] { border-top:1px solid #e0e6e3!important; }
+.transaction-table td[data-label="Actions"]::before,.transaction-table td[colspan]::before { display:none; }
+.transaction-table tfoot,.transaction-table tfoot tr { display:block; }
+.transaction-table tfoot tr { padding:12px; background:#eaf0e9; border-radius:8px; }
+.transaction-table tfoot th { display:block; text-align:left!important; border:0; }
+.payment-entry td:nth-child(1)::before { content:"Serial No"; }
+.payment-entry td:nth-child(2)::before { content:"Date"; }
+.payment-entry td:nth-child(3)::before { content:"Description"; }
+.payment-entry td:nth-child(4)::before { content:"Amount"; }
+.payment-entry td:nth-child(5)::before { content:"Action"; }
+.table-responsive:has(.transaction-table),.table-responsive:has(.payment-entry) { border:0; overflow:visible; }
+}
+@container (max-width:650px) {
+.master-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.master-table,.master-table tbody { display:block; width:100%; }
+.master-table tbody tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; margin-bottom:12px; padding:12px; border:1px solid #dce3df; border-radius:10px; background:white; }
+.master-table tbody td { display:block; min-width:0!important; padding:7px 0; border:0!important; text-align:left!important; white-space:normal; overflow-wrap:break-word; box-shadow:none!important; }
+.master-table td::before { content:attr(data-label); display:block; color:#52635b; font-size:12px; font-weight:600; margin-bottom:4px; }
+.master-table td[data-label="Name"],.master-table td[data-label="Email"],.master-table td[data-label="Actions"],.master-table td[colspan] { grid-column:1/-1; }
+.master-table td[data-label="Name"] { font-size:17px; font-weight:650; color:#17372e; }
+.master-table td[data-label="Name"]::before,.master-table td[data-label="Actions"]::before,.master-table td[colspan]::before { display:none; }
+.master-table td[data-label="Actions"] { border-top:1px solid #e0e6e3!important; }
+.table-responsive:has(.master-table) { border:0; overflow:visible; }
+.page-container .input-group:has(select) { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.page-container .input-group:has(select) > select,.page-container .input-group:has(select) > input { grid-column:1/-1; width:100%; max-width:none!important; }
+.page-container .input-group:has(select) > * { border-radius:7px!important; margin:0!important; }
+.page-container .card-body { padding:12px; }
+.page-container .btn { min-height:44px; }
+.page-container .table .btn { min-height:44px; margin:2px 4px 2px 0; }
+.page-container .row > [class*="col-md-"] { width:100%; }
+.page-container .row > [class*="col-lg-"] { width:100%; }
+}
+@container (max-width:360px) {
+.transaction-table tbody tr,.payment-entry tbody tr,.master-table tbody tr { grid-template-columns:minmax(0,1fr); }
+.page-container .input-group:not(:has(select)) { flex-wrap:wrap; gap:6px; }
+.page-container .input-group:not(:has(select)) > input { flex:1 0 100%; width:100%; border-radius:7px!important; }
+.page-container .input-group:not(:has(select)) > .btn { flex:1; border-radius:7px!important; margin:0!important; }
+}
+}

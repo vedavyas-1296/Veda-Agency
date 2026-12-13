@@ -102,7 +102,7 @@
         <a href="/suppliers/" class="btn btn-secondary">Clear</a>
     </div>
     </form>
-    <table class="table table-bordered table-striped bg-white">
+    <div class="table-responsive"><table class="record-table transaction-table table table-bordered table-striped bg-white">
         <thead class="table-dark">
             <tr>
                 <th>Date</th>
@@ -118,14 +118,14 @@
         <tbody>
             {% for shipment in shipments %}
             <tr>
-                <td>{{ shipment.shipment_date }}</td>
-                <td>{{ shipment.commodity_type }}</td>
-                <td>{{ shipment.seller }}</td>
-                <td>{{ shipment.buyer }}</td>
-                <td>{{ shipment.quantity }}</td>
-                <td>{{ shipment.rate }}</td>
-                <td>{{ shipment.number_of_bags }}</td>
-                <td>
+                <td data-label="Date">{{ shipment.shipment_date }}</td>
+                <td data-label="Commodity">{{ shipment.commodity_type }}</td>
+                <td data-label="Seller">{{ shipment.seller }}</td>
+                <td data-label="Buyer">{{ shipment.buyer }}</td>
+                <td data-label="Quantity">{{ shipment.quantity }}</td>
+                <td data-label="Rate">{{ shipment.rate }}</td>
+                <td data-label="Bags">{{ shipment.number_of_bags }}</td>
+                <td data-label="Actions">
                 <a href="/shipment/{{ shipment.id }}/edit/" class="btn btn-sm btn-primary me-1">Edit</a>
                 <a href="/shipment/{{ shipment.id }}/delete/" class="btn btn-sm btn-danger">Delete</a>
 
@@ -133,11 +133,11 @@
             </tr>
             {% empty %}
             <tr>
-                <td colspan="7" class="text-center">No shipments found</td>
+                <td colspan="8" class="text-center">No shipments found</td>
             </tr>
             {% endfor %}
         </tbody>
-    </table>
+    </table></div>
 
 </div>
 

@@ -118,7 +118,7 @@
     <div class="card-body">
 
         <div class="table-responsive">
-            <table class="table table-bordered table-hover bg-white align-middle">
+            <table class="record-table transaction-table table table-bordered table-hover bg-white align-middle">
                 <thead>
                     <tr>
                         <th>Conf No</th>
@@ -137,16 +137,16 @@
                 <tbody>
                     {% for row in report_rows %}
                     <tr>
-                        <td>{{ row.confirmation_no }}</td>
-                        <td>{{ row.confirmation_date }}</td>
-                        <td>{{ row.bill_no }}</td>
-                        <td>{{ row.bill_date }}</td>
-                        <td>{{ row.supplier }}</td>
-                        <td>{{ row.buyer }}</td>
-                        <td class="text-end">{{ row.quantity_kg }}</td>
-                        <td class="text-end">{{ row.quantity_quintal|floatformat:2 }}</td>
-                        <td class="text-end">₹ {{ row.commission_rate }}</td>
-                        <td class="text-end fw-semibold">₹ {{ row.commission_amount|floatformat:2 }}</td>
+                        <td data-label="Conf No">{{ row.confirmation_no }}</td>
+                        <td data-label="Conf Date">{{ row.confirmation_date }}</td>
+                        <td data-label="Bill No">{{ row.bill_no }}</td>
+                        <td data-label="Bill Date">{{ row.bill_date }}</td>
+                        <td data-label="Supplier">{{ row.supplier }}</td>
+                        <td data-label="Buyer">{{ row.buyer }}</td>
+                        <td class="text-end" data-label="Qty Kg">{{ row.quantity_kg }}</td>
+                        <td class="text-end" data-label="Qty Quintal">{{ row.quantity_quintal|floatformat:2 }}</td>
+                        <td class="text-end" data-label="Comm Rate">₹ {{ row.commission_rate }}</td>
+                        <td class="text-end fw-semibold" data-label="Commission">₹ {{ row.commission_amount|floatformat:2 }}</td>
                     </tr>
                     {% empty %}
                     <tr>

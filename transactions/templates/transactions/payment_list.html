@@ -28,7 +28,7 @@
     </div>
     </form>
 
-        <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="table table-hover table-bordered bg-white mb-0">
+        <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="record-table transaction-table table table-hover table-bordered bg-white mb-0">
             <thead>
                 <tr>
                     <th>Confirmation No</th>
@@ -44,12 +44,12 @@
             <tbody>
                 {% for payment in payments %}
                 <tr>
-                    <td>{{ payment.confirmation.confirmation_number }}</td>
-                    <td>{{ payment.confirmation.supplier }}</td>
-                    <td>{{ payment.confirmation.buyer }}</td>
-                    <td>{{ payment.created_date }}</td>
+                    <td data-label="Confirmation No">{{ payment.confirmation.confirmation_number }}</td>
+                    <td data-label="Supplier">{{ payment.confirmation.supplier }}</td>
+                    <td data-label="Buyer">{{ payment.confirmation.buyer }}</td>
+                    <td data-label="Created Date">{{ payment.created_date }}</td>
                     
-                    <td>
+                    <td data-label="Total Amount">
                         ₹
                         {% with total=0 %}
                             {% for line in payment.lines.all %}
@@ -57,7 +57,7 @@
                             {% endfor %}
                         {% endwith %}
                     </td>
-                    <td>
+                    <td data-label="Actions">
                         
                         <a href="/payment/{{ payment.id }}/edit/" class="btn btn-sm btn-outline-primary me-1">Edit</a>
                         <a href="/payment/{{ payment.id }}/delete/" class="btn btn-sm btn-outline-danger">Delete</a>

@@ -28,7 +28,7 @@
     </div>
     </form>
 
-    <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="table table-hover table-bordered bg-white shadow-sm">
+    <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="record-table master-table table table-hover table-bordered bg-white shadow-sm">
         <thead class="table-dark">
             <tr>
                 <th>Name</th>
@@ -42,12 +42,12 @@
         <tbody>
             {% for supplier in suppliers %}
             <tr>
-                <td>{{ supplier.name }}</td>
-                <td>{{ supplier.place }}</td>
-                <td>{{ supplier.phone_no }}</td>
-                <td>{{ supplier.gst_no }}</td>
-                <td>{{ supplier.email_id }}</td>
-                <td>
+                <td data-label="Name">{{ supplier.name }}</td>
+                <td data-label="Place">{{ supplier.place }}</td>
+                <td data-label="Phone">{{ supplier.phone_no }}</td>
+                <td data-label="GST No">{{ supplier.gst_no }}</td>
+                <td data-label="Email">{{ supplier.email_id }}</td>
+                <td data-label="Actions">
                 <a href="/supplier/{{ supplier.id }}/view/" class="btn btn-sm btn-outline-dark me-1" title="View">View</a>    
                 <a href="/supplier/{{ supplier.id }}/edit/" class="btn btn-sm btn-primary me-1">Edit</a>
                 <a href="/supplier/{{ supplier.id }}/delete/" class="btn btn-sm btn-danger">Delete</a>
@@ -55,7 +55,7 @@
             </tr>
             {% empty %}
             <tr>
-                <td colspan="5" class="text-center">No suppliers found</td>
+                <td colspan="6" class="text-center">No suppliers found</td>
             </tr>
             {% endfor %}
         </tbody>

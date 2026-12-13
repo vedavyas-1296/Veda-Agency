@@ -31,7 +31,7 @@
     </div>
 </form>
 
-    <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="table table-hover table-bordered bg-white shadow-sm">
+    <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="record-table master-table table table-hover table-bordered bg-white shadow-sm">
         <thead class="table-dark">
             <tr>
                 <th>Name</th>
@@ -43,10 +43,10 @@
         <tbody>
             {% for broker in brokers %}
             <tr>
-                <td>{{ broker.name }}</td>
-                <td>{{ broker.place }}</td>
-                <td>{{ broker.phone_no }}</td>
-                <td>
+                <td data-label="Name">{{ broker.name }}</td>
+                <td data-label="Place">{{ broker.place }}</td>
+                <td data-label="Phone">{{ broker.phone_no }}</td>
+                <td data-label="Actions">
                     <a href="/broker/{{ broker.id }}/view/" class="btn btn-sm btn-outline-dark me-1" title="View">View</a>
                     <a href="/broker/{{ broker.id }}/edit/" class="btn btn-sm btn-primary me-1">Edit</a>
                     <a href="/broker/{{ broker.id }}/delete/" class="btn btn-sm btn-danger">Delete</a>

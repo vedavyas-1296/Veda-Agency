@@ -80,7 +80,7 @@
 
             </div>
         </form>
-        <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="table table-hover table-bordered bg-white shadow-sm">
+        <div class="table-responsive" tabindex="0" aria-label="Scrollable records table"><table class="record-table transaction-table table table-hover table-bordered bg-white shadow-sm">
             <thead class="table-dark">
                 <tr>
                     <th>No</th>
@@ -96,14 +96,14 @@
             <tbody>
                 {% for c in confirmations %}
                 <tr>
-                    <td>{{ c.confirmation_number }}</td>
-                    <td>{{ c.confirmation_date }}</td>
-                    <td>{{ c.supplier }}</td>
-                    <td>{{ c.buyer }}</td>
-                    <td>{{ c.quantity }}</td>
-                    <td>{{ c.rate }}</td>
-                    <td>{{ c.date_of_delivery }}</td>
-                    <td>
+                    <td data-label="No">{{ c.confirmation_number }}</td>
+                    <td data-label="Date">{{ c.confirmation_date }}</td>
+                    <td data-label="Supplier">{{ c.supplier }}</td>
+                    <td data-label="Buyer">{{ c.buyer }}</td>
+                    <td data-label="Quantity">{{ c.quantity }}</td>
+                    <td data-label="Rate">{{ c.rate }}</td>
+                    <td data-label="Delivery Date">{{ c.date_of_delivery }}</td>
+                    <td data-label="Actions">
                     <a href="/confirmation/{{ c.id }}/view/" class="btn btn-sm btn-outline-dark me-1" title="View">View</a>
                     <a href="/confirmation/{{ c.id }}/print/" class="btn btn-sm btn-success me-1">Print</a>
                     <a href="/confirmation/{{ c.id }}/edit/" class="btn btn-sm btn-primary me-1">Edit</a>
